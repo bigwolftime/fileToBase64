@@ -3,6 +3,10 @@
     <id>com.github.bigwolftime.filetobase641</id>
     <name>fileToBase64</name>
     <vendor>bigwolftime</vendor>
+    <description><![CDATA[
+        <p>Copy a file's Base64 encoding to the clipboard from the Project tool window.</p>
+        <p>The second action copies a shell command that decodes the Base64 text into a file.</p>
+    ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
