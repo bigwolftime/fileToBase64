@@ -9,7 +9,6 @@ import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.ide.CopyPasteManager;
 import com.intellij.openapi.ui.Messages;
 import com.intellij.openapi.vfs.VirtualFile;
-import com.intellij.psi.PsiFile;
 import com.intellij.util.ui.TextTransferable;
 
 import java.awt.datatransfer.DataFlavor;
@@ -25,12 +24,15 @@ public class FileToBase64 extends AnAction {
     private static final Logger LOGGER = Logger.getInstance(FileToBase64.class);
 
 
+    /**
+     * Copies the selected file's Base64 encoding to the clipboard.
+     */
     @Override
     public void actionPerformed(AnActionEvent e) {
-        // get selected file
-        PsiFile psiFile = e.getRequiredData(CommonDataKeys.PSI_FILE);
-        // file reference
-        VirtualFile file = psiFile.getVirtualFile();
+        VirtualFile file = e.getData(CommonDataKeys.VIRTUAL_FILE);
+        if (file == null || file.isDirectory()) {
+            return;
+        }
 
         String base64Content = null;
         try {
